@@ -14,7 +14,26 @@ def normalize_phone(raw):
     normalize_phone("+91 90000-00001") -> "9000000001"
     normalize_phone("12345")           -> None
     """
-    raise NotImplementedError
+    # raise NotImplementedError
+    clean = ""
+    for ch in raw:
+        if ch.isdigit():
+            clean = clean + ch
+
+    if len(clean) == 12 and clean.startswith("91") and clean[2] in "6789":
+        clean = clean[2:]
+        return clean
+    elif len(clean) == 11 and clean.startswith("0") and clean[1] in "6789":
+        clean = clean[1:]
+        return clean
+    elif len(clean) == 10 and clean[0] in "6789":
+        return clean
+    else:
+        return None
+        
+
+    
+
 
 
 def is_valid_email(text):
@@ -22,7 +41,31 @@ def is_valid_email(text):
     exactly one "@", something before it, a "." somewhere after it,
     the part after "@" does not start or end with ".", and no spaces inside.
     """
-    raise NotImplementedError
+    # raise NotImplementedError
+    email = text.strip()
+    if len(email.split(" ")) > 1:
+        return False
+
+    counter = 0
+    for ch in email:
+        if ch == "@":
+            counter +=1
+    if counter > 1 or counter == 0:
+        return False
+
+    if "." not in email.split("@")[1]:
+        return False
+
+    if email[0] == "@" or email[-1] == "@" or email[0] == "." or email[-1] == ".":
+        return False
+
+    n=0
+    for ch in email:
+        n +=1
+        if ch == "@" and email[n]==".":
+            return False
+
+    return True
 
 
 def lead_temperature(budget, days_since_contact):
@@ -33,8 +76,16 @@ def lead_temperature(budget, days_since_contact):
     "warm" : everything else
     Raise ValueError if either number is negative.
     """
-    raise NotImplementedError
+    # raise NotImplementedError
+    if budget < 0 or days_since_contact < 0:
+        raise ValueError
 
+    if budget >= 5000 and days_since_contact <4:
+        return "hot"
+    elif days_since_contact > 14:
+        return "cold"
+    else:
+        return "warm"
 
 def batch_for_hour(hour):
     """Return the class batch for a 24-hour clock hour.
@@ -43,4 +94,12 @@ def batch_for_hour(hour):
     any other hour from 0 to 23 -> "closed"
     outside 0 to 23 -> raise ValueError
     """
-    raise NotImplementedError
+    # raise NotImplementedError
+    if int(hour)>=5 and int(hour)<=10:
+        return "morning"
+    elif int(hour)>=16 and int(hour)<=20:
+        return "evening"
+    elif (int(hour)>=0 and int(hour)<=4) or (int(hour)>=21 and int(hour)<=23) or (int(hour)>=11 and int(hour)<=15):
+        return "closed"
+    else:
+        raise ValueError
