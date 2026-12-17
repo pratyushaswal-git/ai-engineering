@@ -1,12 +1,12 @@
-# x = input("Enter a name: ")
-# y = int(input("Enter a number y: "))
+x = int(input("Enter a number: "))
+y = int(input("Enter a number y: "))
 
-# if x<y:
-#     print("y is greater")
-# elif x>y:
-#     print("X is greater")
-# else:
-#     print("they are both equal")
+if x<y:
+    print("y is greater")
+elif x>y:
+    print("X is greater")
+else:
+    print("they are both equal")
 
 # def is_even(n):
 #     return n%2 == 0
@@ -28,6 +28,6 @@
 
 # print(5/0)
 
-dic = {"google": 2}
+# dic = {"google": 2}
 
-print(dic["instagram"])
+# print(dic["instagram"])
