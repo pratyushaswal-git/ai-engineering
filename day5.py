@@ -11,12 +11,31 @@ Check yourself with:  python -m pytest tests/test_day5.py
 
 def contains_duplicate(nums):
     """Return True if any value appears at least twice."""
-    raise NotImplementedError
+    # Time complexity O(n)
+    a = set()
+    for n in nums:
+        a.add(n)
+
+    return len(nums) != len(a)
+       
+    # raise NotImplementedError
 
 
 def is_anagram(a, b):
     """Return True if b uses exactly the same letters as a. Do not use sorted()."""
-    raise NotImplementedError
+    # raise NotImplementedError
+    # time complexity O(n)
+    countsa = {}
+    countsb = {}
+
+    for char in a:
+        countsa[char] = countsa.get(char,0)+1
+
+    for char in b:
+        countsb[char] = countsb.get(char,0)+1
+
+    return countsa == countsb
+
 
 
 def two_sum(nums, target):
@@ -25,4 +44,15 @@ def two_sum(nums, target):
 
     two_sum([2, 7, 11, 15], 9) -> [0, 1]
     """
-    raise NotImplementedError
+    # raise NotImplementedError
+    # for i in range(len(nums)):
+    #     for j in range(i+1, len(nums)):
+    #         if nums[i]+nums[j] == target:
+    #             return [i,j]
+
+    positions = {}
+    for i in range(len(nums)):
+        need = target-nums[i]
+        if need in positions:
+            return [positions[need], i]
+        positions[nums[i]] = i
