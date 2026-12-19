@@ -3,8 +3,8 @@
 Fill in one block per function, before you fix it.
 
 ## add_lead
-- What I expected:
-- What happened:
+- What I expected: leads will be stored safely in the list
+- What happened: 
 - What the debugger showed:
 - Cause:
 - Fix:
