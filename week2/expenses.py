@@ -30,8 +30,17 @@ def build_parser():
     add.add_argument("--note", default="")
 
     # TODO: "list" with optional --category and --month
+    listcmd = commands.add_parser("list", help="list expenses with optional --category and --month")
+    listcmd.add_argument("--category")
+    listcmd.add_argument("--month")
+
     # TODO: "delete" with an id (use type=int)
+    delete = commands.add_parser("delete", help="delete an expense with id")
+    delete.add_argument("id", type=int)
+
     # TODO: "summary" with optional --month
+    summary = commands.add_parser("summary", help="get a summary of expenses")
+    summary.add_argument("--month")
 
     return parser
 
@@ -46,8 +55,41 @@ def run(args):
     summary : print each category with its total, biggest first, then the total
     Show money in rupees, such as Rs 125.50.
     """
-    raise NotImplementedError
+    # raise NotImplementedError
+    t = Tracker.load(args.file)
+    if args.command == "add":
+        parsed_amount = parse_amount(args.amount)
+        parsed_date = parse_day(args.date)
+        expense = Expense(parsed_amount, args.category, parsed_date, args.note)
+        newid = t.add(expense)
+        t.save(args.file)
+        print(f"{newid}, {expense}")
 
+    elif args.command == "list":
+        found = t.find(category=args.category, month=args.month)
+        if not found:
+            print("No expenses found.")
+        else:
+            for expenseid, expense in found:
+                print(f"ID: {expenseid}, Expense: {expense}")
+            totalamount = t.total(category=args.category, month=args.month)
+            print(f"Total: Rs {totalamount/100:.2f}")
+
+    elif args.command == "delete":
+        deleted = t.delete(args.id)
+        print(deleted)
+        t.save(args.file)
+
+    elif args.command == "summary":
+        pairs = t.by_category(month=args.month)
+        for category, paise in pairs:
+            print(f"Category: {category}: Rs {paise/100:.2f}")
+
+        total = t.total(month=args.month)
+        print(f"Total: Rs {total/100:.2f}")
+
+    else:
+        raise ValueError("Command not found")
 
 def main(argv=None):
     """Run one command. Return 0 if it worked.
@@ -56,7 +98,13 @@ def main(argv=None):
     The user should never see a traceback for a typing mistake.
     """
     args = build_parser().parse_args(argv)
-    raise NotImplementedError
+    # raise NotImplementedError
+    try:
+        run(args)
+        return 0
+    except (InvalidExpense, BrokenFile) as error:
+        print(f"Error: {error}")
+        return 1
 
 
 if __name__ == "__main__":
